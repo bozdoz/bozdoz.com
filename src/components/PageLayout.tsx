@@ -30,14 +30,7 @@ const PageLayout = (props: Props) => {
   return (
     <article className={classname}>
       <header>
-        {image && (
-          <div
-            className="header-image"
-            style={{
-              backgroundImage: `url(${image})`
-            }}
-          />
-        )}
+        {image && <img className="header-image" src={image} alt="" />}
         <div className="header-title">
           <Title header={header}>{title}</Title>
           {subtitle && <h2>{subtitle}</h2>}

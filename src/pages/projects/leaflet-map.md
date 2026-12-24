@@ -1,8 +1,10 @@
 ---
 title: Leaflet Map
+created: "2017-11-20"
+modified: "2026-12-24"
 subtitle: A WordPress plugin for simple map shortcodes
 description: >
-    A simple WordPress plugin for adding interactive Leaflet maps with shortcodes. Leaflet Map fully supports Geocoding addresses, adding Markers to maps, and adding every other 2D shape.
+    WordPress editors can use shortcodes to add interactive Leaflet maps, look up addresses, and draw markers and shapes.
 tags:
     - JavaScript
     - Leaflet

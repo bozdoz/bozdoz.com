@@ -1,16 +1,9 @@
+@use 'sass:color';
+@use 'sass:meta';
+@use 'variables' as *;
+
 $para_font: 'Roboto';
 $header_font: 'Open Sans';
-
-$a_color: #29253d; /* gunmetal */
-$b_color: #5171e0; /* royal blue */
-$c_color: #586994; /* ucla bluee */
-$d_color: #21a038; /* turquoise */
-
-$nav-color: desaturate(darken($b_color, 16%), 14%);
-
-$brand-hue: hue($nav-color);
-
-$mq: 60em;
 
 /* legibility */
 body,
@@ -29,8 +22,6 @@ textarea {
   word-spacing: 0.01em;
 }
 
-$para_color: rgba(0, 0, 0, 0.75);
-
 p {
   line-height: 1.55;
   letter-spacing: -0.002em;
@@ -44,7 +35,7 @@ a {
   color: $anchor_color;
   &:hover {
     text-decoration: none;
-    color: darken($anchor_color, 20%);
+    color: color.adjust($anchor_color, $lightness: -20%);
   }
 }
 
@@ -109,7 +100,7 @@ $select_bg: $b_color;
   background-image: linear-gradient(
     135deg,
     $nav-color,
-    adjust-hue($nav-color, -30deg)
+    color.adjust($nav-color, $hue: -30deg)
   );
   display: flex;
   flex-flow: column nowrap;
@@ -164,11 +155,11 @@ $select_bg: $b_color;
 
     &:hover,
     &:active {
-      background: transparentize($nav-color, 0.8);
+      background: color.adjust($nav-color, $alpha: -0.8);
       text-decoration: none;
     }
     &.active {
-      background: transparentize(#222, 0.9);
+      background: color.adjust(#222, $alpha: -0.9);
       cursor: default;
     }
   }
@@ -193,7 +184,8 @@ $para_padding: 1.2em;
       width: 100%;
       position: absolute;
       filter: blur(0.01em) saturate(60%) opacity(0.8);
-      background-size: cover;
+      object-fit: cover;
+      object-position: top left;
     }
 
     .header-title {
@@ -292,7 +284,7 @@ $tag_color: $b_color;
     border-radius: 4px;
     color: white;
     background-color: $tag_color;
-    box-shadow: inset transparentize(darken($tag_color, 30%), 0.7) -1px -2px 3px;
+    box-shadow: inset color.adjust(color.adjust($tag_color, $lightness: -30%), $alpha: -0.7) -1px -2px 3px;
   }
 }
 
@@ -318,11 +310,11 @@ $breadcrumb_color: #47a;
   margin-bottom: 0;
 
   .breadcrumb-item + .breadcrumb-item::before {
-    color: lighten($breadcrumb_color, 30%);
+    color: color.adjust($breadcrumb_color, $lightness: 30%);
   }
 
   .breadcrumb-item.active {
-    color: desaturate(lighten($breadcrumb_color, 10%), 30%);
+    color: color.adjust($breadcrumb_color, $lightness: 10%, $saturation: -30%);
   }
 
   a {
@@ -351,7 +343,7 @@ $breadcrumb_color: #47a;
   }
   &:hover i {
     visibility: visible;
-    color: lighten(#b3b3b3, 5%);
+    color: color.adjust(#b3b3b3, $lightness: 5%);
   }
 }
 
@@ -370,17 +362,15 @@ h5 {
   border-width: 2px !important;
 }
 
-$link_color: $para_color;
-
 .markdown {
   a {
     color: $link_color;
-    border-bottom: 0.16em solid lighten($d_color, 45%);
+    border-bottom: 0.16em solid color.adjust($d_color, $lightness: 45%);
     margin: 0 3px;
     padding-bottom: 0.06em;
     transition: color 0.2s;
     &:hover {
-      color: lighten($link_color, 20%);
+      color: color.adjust($link_color, $lightness: 20%);
       text-decoration: none;
     }
   }
@@ -442,7 +432,10 @@ $grey: hsl($brand-hue, 12%, 80%);
 }
 
 .list-group-item:hover {
-  background: transparentize(adjust-hue(saturate($c_color, 60%), -20deg), 0.9);
+  background: color.adjust(
+    color.adjust(color.adjust($c_color, $saturation: 60%), $hue: -20deg),
+    $alpha: -0.9
+  );
 }
 
 .contact-list {
@@ -590,7 +583,7 @@ $grey: hsl($brand-hue, 12%, 80%);
   }
 }
 
-@import 'page';
-@import 'resume';
-@import 'project';
-@import 'prism';
+@include meta.load-css('page');
+@include meta.load-css('resume');
+@include meta.load-css('project');
+@include meta.load-css('prism');

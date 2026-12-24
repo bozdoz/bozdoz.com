@@ -3,10 +3,11 @@
     "baseUrl": ".",
     "outDir": "build/dist",
     "module": "commonjs",
-    "target": "es5",
-    "lib": ["es6", "dom"],
+    "target": "es2018",
+    "lib": ["es2020", "dom", "dom.iterable"],
     "sourceMap": true,
     "allowJs": true,
+    "esModuleInterop": true,
     "jsx": "react",
     "moduleResolution": "node",
     "rootDir": ".",
@@ -15,7 +16,6 @@
     "noImplicitThis": true,
     "noImplicitAny": true,
     "strictNullChecks": true,
-    "suppressImplicitAnyIndexErrors": true,
     "noUnusedLocals": true
   },
   "exclude": [

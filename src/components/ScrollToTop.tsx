@@ -12,7 +12,7 @@ class ScrollToTop extends React.Component<RouteComponentProps<{}>> {
       // one time reset location when
       // assets are loaded
       window.addEventListener('load', () => {
-        window.location = window.location;
+        window.location.reload();
       });
     }
   }

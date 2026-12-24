@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use 'variables' as *;
+
 #main .resume-page {
 	h1,h2,h3,h4,h5 {
 	    font-size: 1.2em;
@@ -32,7 +35,7 @@
 	.section-title {
 		text-align: left;
 		padding-bottom: 0.5em;
-		color: desaturate(transparentize($d_color, 0.2), 20%) !important;
+		color: color.adjust(color.adjust($d_color, $alpha: -0.2), $saturation: -20%) !important;
 	}
 
 	.section-content > div {

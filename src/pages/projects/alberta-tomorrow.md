@@ -1,9 +1,11 @@
 ---
 title: Alberta Tomorrow
+created: "2017-11-20"
+modified: "2026-12-24"
 subtitle: albertatomorrow.ca
 link: "https://albertatomorrow.ca"
 description: >
-    A classroom-focused, interactive mapping app designed to make students aware of some of the complexities involved in land-use planning
+    Students draw land-use plans on a map of Alberta and explore how their decisions affect water quality, greenhouse gas emissions, and timber production.
 tags:
     - JavaScript
     - Leaflet

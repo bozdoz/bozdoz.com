@@ -2,6 +2,7 @@ node_modules
 npm-debug.log
 .babel_cache
 public/js/main.js
+public/js/main.js.LICENSE.txt
 public/css
 src/server.min.js
 cache

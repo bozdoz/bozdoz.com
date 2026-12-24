@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Redirect } from 'react-router';
-import * as marked from 'marked';
+
+import { renderMarkdown } from '../utils/markdown';
 
 interface Props {
   content: string;
@@ -24,12 +25,9 @@ class MarkDown extends React.Component<Props, State> {
   }
 
   componentDidMount() {
-    const host = new RegExp(`^https?://${window.location.host}`);
+    const origin = window.location.origin;
 
-    /*
-		jest renderer doesn't create
-	 	this.container (apparently)
-	 	*/
+    // The container exists only after the component mounts in a browser.
     if (!this.container) {
       return;
     }
@@ -38,18 +36,23 @@ class MarkDown extends React.Component<Props, State> {
     // or open new tabs
     (this.container.querySelectorAll('a') as any).forEach(
       (a: HTMLAnchorElement) => {
-        if (a.href.match(host)) {
+        let url: URL;
+        try {
+          url = new URL(a.href);
+        } catch {
+          return;
+        }
+
+        if (url.origin === origin && !url.pathname.startsWith('//')) {
           // add redirect handler
           a.addEventListener('click', e => {
             e.preventDefault();
-            this.handleOnClick(
-              (e.target as HTMLAnchorElement).getAttribute('href')!
-            );
+            this.handleOnClick(`${url.pathname}${url.search}${url.hash}`);
           });
         } else {
           // otherwise push to a new tab
           a.target = '_blank';
-          a.rel = 'noreferrer';
+          a.rel = 'noopener noreferrer';
         }
       }
     );
@@ -98,7 +101,7 @@ class MarkDown extends React.Component<Props, State> {
         }}
         className="container markdown"
         dangerouslySetInnerHTML={{
-          __html: marked.parse(this.props.content)
+          __html: renderMarkdown(this.props.content)
         }}
       />
     );
