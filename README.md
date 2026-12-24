@@ -29,7 +29,7 @@ npm start
 
 ### Docker
 
-The production image uses Docker Hardened Images for Node.js 24 and runs as the non-root `node` user. Sign in to `dhi.io` before building, then run `npm run deploy` to build and start the Compose services. Set `PORT` in `.env` to change the host port.
+The production image uses Node.js 24 on Alpine Linux 3.23 and runs as the non-root `node` user. Run `npm run deploy` to build and start the Compose services. Set `PORT` in `.env` to change the host port.
 
 Run `npm audit` to review the full development and production dependency tree, or `npm audit --omit=dev` to review production dependencies only.
 

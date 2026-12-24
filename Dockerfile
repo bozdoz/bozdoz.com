@@ -1,4 +1,4 @@
-FROM dhi.io/node:24-alpine3.23-dev AS build
+FROM node:24-alpine3.23 AS build
 
 WORKDIR /app
 COPY package*.json ./
@@ -11,7 +11,7 @@ COPY bin bin
 
 RUN npm run build && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
 
-FROM dhi.io/node:24-alpine3.23 AS runtime
+FROM node:24-alpine3.23 AS runtime
 
 ENV NODE_ENV=production
 WORKDIR /app
