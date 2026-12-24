@@ -1,5 +1,7 @@
 ---
 title: Typewrite Something
+created: "2017-11-20"
+modified: "2026-12-24"
 subtitle: typewritesomething.com
 link: "http://typewritesomething.com"
 description: >

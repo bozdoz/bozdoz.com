@@ -1,9 +1,11 @@
 ---
 title: Luke Buxton
+created: "2017-11-20"
+modified: "2026-12-24"
 subtitle: lukeandrewbuxton.com
 link: "https://lukeandrewbuxton.com"
 description: >
-    This is an online portfolio for Canadian Art director, Animator, and Production Designer, Luke Buxton. This site was built in Django, with Vanilla JavaScript.
+    A portfolio for Canadian art director, animator, and production designer Luke Buxton. His illustrations appear on the screen in a photograph of his laptop.
 tags:
     - JavaScript
     - CSS

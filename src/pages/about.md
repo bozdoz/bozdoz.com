@@ -1,5 +1,7 @@
 ---
 title: About
+created: "2017-11-20"
+modified: "2026-12-24"
 description: >
     This is a Universal JavaScript app. The pages are generated server-side through Express using React and React Router; most of the content is in simple, static MarkDown files.
 show_description: false
