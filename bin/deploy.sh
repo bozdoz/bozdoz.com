@@ -1,10 +1,6 @@
 #!/bin/sh
-set -ex
+set -eu
 
-# move to root dir
-cd $(dirname $0)
-cd ..
-
-. ./.env
-
-docker-compose up -d
+cd "$(dirname "$0")/.."
+docker compose up -d --build --pull always
+exec docker compose restart nginx

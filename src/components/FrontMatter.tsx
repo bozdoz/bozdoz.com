@@ -1,43 +1,42 @@
 import * as React from 'react';
-import * as axios from 'axios';
-import * as path from 'path';
 
 import MarkDown from './MarkDown';
 import TagList from './TagList';
 import PageLayout from './PageLayout';
 import LoadingPage from './LoadingPage';
 
-const cache = {};
+const cache: { [page: string]: FrontMatterObject } = {};
 
 /**
  * Gets markdown formatted page content from server
  *
- * @param string page
- * @param object req 	created by axios.CancelToken.source()
- * @return Promise
+ * @param page Markdown page path
+ * @param request AbortController for cancelling the fetch
  */
-const getPage = (page: string, req: any) => {
-  return new Promise(resolve => {
-    if (cache[page]) {
-      resolve(cache[page]);
-    } else {
-      (axios as any)
-        .get(path.join('/', 'pages', `${page}`), {
-          headers: {
-            'X-Requested-With': 'XMLHttpRequest'
-          },
-          cancelToken: req.token
-        })
-        .then((request: any) => request.data)
-        .then((data: FrontMatterObject) => {
-          cache[page] = data;
-          resolve(data);
-        })
-        .catch((error: Error) => {
-          console.error(error);
-        });
-    }
+const getPage = async (page: string, request: AbortController) => {
+  if (cache[page]) {
+    return cache[page];
+  }
+
+  const pagePath = page
+    .split('/')
+    .filter(Boolean)
+    .map(segment => encodeURIComponent(segment))
+    .join('/');
+  const response = await fetch(`/pages/${pagePath}`, {
+    headers: {
+      'X-Requested-With': 'XMLHttpRequest'
+    },
+    signal: request.signal
   });
+
+  if (!response.ok) {
+    throw new Error(`Page request failed with status ${response.status}`);
+  }
+
+  const data: FrontMatterObject = await response.json();
+  cache[page] = data;
+  return data;
 };
 
 interface FrontMatterAttributes {
@@ -64,11 +63,11 @@ interface Props {
 }
 
 interface State {
-  page: FrontMatterObject;
+  page: FrontMatterObject | null;
 }
 
 class FrontMatter extends React.Component<Props, State> {
-  req: any;
+  req: AbortController | null;
 
   constructor(props: Props) {
     super(props);
@@ -78,21 +77,13 @@ class FrontMatter extends React.Component<Props, State> {
     if (props.staticContext) {
       // server-side rendering already has it
       page = props.staticContext.page;
-    } else if (
-      typeof window !== 'undefined' &&
-      (window as any).__INITIAL_HTML__
-    ) {
-      // client-side initial render
-      // gets variable set in ServerTemplate.js
-      page = (window as any).__INITIAL_HTML__;
-
-      // destroy variable and script
-      delete (window as any).__INITIAL_HTML__;
-      let script = document.getElementById('initial-state');
-      script!.parentNode!.removeChild(script as HTMLElement);
-
-      // cache page
-      cache[props.source] = page;
+    } else if (typeof document !== 'undefined') {
+      const script = document.getElementById('initial-state');
+      if (script?.textContent) {
+        page = JSON.parse(script.textContent);
+        script.remove();
+        cache[props.source] = page;
+      }
     }
 
     this.state = { page };
@@ -101,20 +92,22 @@ class FrontMatter extends React.Component<Props, State> {
   componentDidMount() {
     // no page
     if (!this.state.page) {
-      // get the page from the source!
-      // and a cancel token from axios
-      this.req = (axios as any).CancelToken.source();
+      this.req = new AbortController();
 
-      getPage(this.props.source, this.req).then((page: FrontMatterObject) =>
-        this.setState({ page })
-      );
+      getPage(this.props.source, this.req)
+        .then((page: FrontMatterObject) => this.setState({ page }))
+        .catch((error: Error) => {
+          if (error.name !== 'AbortError') {
+            console.error(error);
+          }
+        });
     }
   }
 
   componentWillUnmount() {
     // abort ajax request
     if (this.req) {
-      this.req.cancel();
+      this.req.abort();
     }
   }
 
@@ -133,7 +126,7 @@ class FrontMatter extends React.Component<Props, State> {
 
     let { subtitle } = attributes;
 
-    if (link && subtitle) {
+    if (subtitle && typeof link === 'string' && /^https?:\/\//i.test(link)) {
       subtitle = (
         <a target="_blank" href={link} rel="noreferrer">
           {subtitle}

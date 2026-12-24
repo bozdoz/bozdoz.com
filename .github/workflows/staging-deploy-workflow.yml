@@ -1,29 +1,35 @@
-name: StagingDeployWorkflow
+name: Staging Deploy
 
 on:
   push:
     branches:
       - staging
-    paths:
-      - ".github/**"
-      - "src/**"
-      - "Dockerfile"
-      - "docker-compose.yml"
-      - "package*"
+    paths-ignore:
+      - "README.md"
+      - "LICENSE"
+
+permissions:
+  contents: read
 
 jobs:
   test:
     container:
-      image: node:10-alpine
+      image: node:24-alpine3.23
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - run: npm ci --no-audit --no-progress
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: npm ci --ignore-scripts --no-audit --no-progress
+      - run: npm run typecheck
       - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
+
   deploy:
     needs: test
-    container: 
-      image: bozdoz/fabric-deployment
+    container:
+      image: bozdoz/fabric-deployment:1.1.0
       env:
         CWD: ~/staging-bozdoz/staging-bozdoz
         HOST: ${{ secrets.HOST }}
@@ -32,11 +38,15 @@ jobs:
         PASSWORD: ${{ secrets.PASSWORD }}
     runs-on: ubuntu-latest
     steps:
-      - run: fab gitpull npmbuild
-      - run: apk add curl
-      - run: |
-          curl "https://api.cloudflare.com/client/v4/zones/${{ secrets.CF_ZONE }}/purge_cache" \
-          -H "Authorization: Bearer ${{ secrets.CF_TOKEN 
-          }}" \
-          -H "Content-Type: application/json" \
-          -d "{\"purge_everything\": true}"
+      - run: fab gitpull dockercomposebuild dockercomposerestart
+      - run: apk add --no-cache curl
+      - name: Purge Cloudflare cache
+        env:
+          CF_ZONE: ${{ secrets.CF_ZONE }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            "https://api.cloudflare.com/client/v4/zones/${CF_ZONE}/purge_cache" \
+            -H "Authorization: Bearer ${CF_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d '{"purge_everything": true}'

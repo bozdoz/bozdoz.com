@@ -74,20 +74,21 @@ export default (props: any) => (
           <h3>PROJECTS</h3>
         </div>
         <div className="section-content">
-          {Object.keys(resume['PROJECTS']).map(key => (
-            <div key={key}>
-              <h4>{key}</h4>
-              <p>
-                {resume['PROJECTS'][key].description}{' '}
-                <Link
-                  className="badge badge-info"
-                  to={resume['PROJECTS'][key].link}
-                >
-                  View Project
-                </Link>
-              </p>
-            </div>
-          ))}
+          {Object.keys(resume['PROJECTS']).map(key => {
+            const project =
+              resume['PROJECTS'][key as keyof typeof resume['PROJECTS']];
+            return (
+              <div key={key}>
+                <h4>{key}</h4>
+                <p>
+                  {project.description}{' '}
+                  <Link className="badge badge-info" to={project.link}>
+                    View Project
+                  </Link>
+                </p>
+              </div>
+            );
+          })}
         </div>
       </section>
       <section className="table-row">

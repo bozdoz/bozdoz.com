@@ -1,0 +1,11 @@
+@use 'sass:color';
+
+$a_color: #29253d; /* gunmetal */
+$b_color: #5171e0; /* royal blue */
+$c_color: #586994; /* ucla bluee */
+$d_color: #21a038; /* turquoise */
+$nav-color: color.adjust($b_color, $lightness: -16%, $saturation: -14%);
+$brand-hue: color.channel($nav-color, 'hue', $space: hsl);
+$mq: 60em;
+$para_color: rgba(0, 0, 0, 0.75);
+$link_color: $para_color;

@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use 'variables' as *;
+
 $header_color: hsl($brand-hue, 12%, 20%);
 
 @keyframes shimmer {
@@ -32,7 +35,7 @@ $header_color: hsl($brand-hue, 12%, 20%);
 		h2 {
 			font-size: 1em;
 			margin-top: 0.2em;
-			color: lighten($header_color, 50%);
+			color: color.adjust($header_color, $lightness: 50%);
 		}
 	}
 
@@ -56,10 +59,10 @@ $header_color: hsl($brand-hue, 12%, 20%);
 			width:70%;
 		}
 		h2 {
-			background: lighten($header_color, 50%);
+			background: color.adjust($header_color, $lightness: 50%);
 			width: 70%;
 		}
-		$waiting_color: lighten($para_color, 20%);
+		$waiting_color: color.adjust($para_color, $lightness: 20%);
 		.markdown {
 			background: $waiting_color;
 			background-image: linear-gradient(white 18%, $waiting_color 18%, $waiting_color 75%, white 75%);

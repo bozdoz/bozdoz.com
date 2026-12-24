@@ -1,10 +1,13 @@
-$header_bg_color: darken(desaturate($c_color, 0), 0);
+@use 'sass:color';
+@use 'variables' as *;
+
+$header_bg_color: $c_color;
 
 #main .project-page {
 	header {
 		height: 65vh;
-		background-image: linear-gradient(45deg, $header_bg_color, adjust-hue($header_bg_color, -50deg));
-		background-image: linear-gradient(45deg, #5171e0, adjust-hue(#5171e0, -50deg));
+		background-image: linear-gradient(45deg, $header_bg_color, color.adjust($header_bg_color, $hue: -50deg));
+		background-image: linear-gradient(45deg, #5171e0, color.adjust(#5171e0, $hue: -50deg));
 		.header-title {
 			bottom: 3.6em;
 			display: flex;

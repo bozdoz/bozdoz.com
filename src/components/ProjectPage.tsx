@@ -13,14 +13,10 @@ import PlainPage from './PlainPage';
  * @return Component NotFoundPage|PlainPage
  */
 const ProjectPage = (props: any) => {
-  // client-side render
-  if (typeof window !== 'undefined' && (window as any).__IS_404__) {
-    // gets variable set in ServerTemplate.js
-    const script = document.getElementById('404-script');
-
-    // destroy variable and script
-    delete (window as any).__IS_404__;
-    script!.parentNode!.removeChild(script!);
+  if (
+    typeof document !== 'undefined' &&
+    document.getElementById('initial-state')?.dataset.notFound === 'true'
+  ) {
     return <NotFoundPage {...props} />;
   }
 
