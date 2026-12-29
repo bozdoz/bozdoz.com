@@ -93,6 +93,20 @@ $select_bg: $b_color;
   flex-flow: column nowrap;
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: white;
+  color: #222;
+
+  &:not(:focus) {
+    transform: translateY(calc(-100% - 1rem));
+  }
+}
+
 #nav {
   flex: 0 0 auto;
   min-height: 55px;
