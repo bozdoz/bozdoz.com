@@ -6,6 +6,9 @@ import NavFooter from './NavFooter';
 
 const Layout = ({ children }: { children: JSX.Element[] }) => (
   <div id="page-container">
+    <a className="skip-link" href="#main">
+      Skip to main content
+    </a>
     <nav id="nav">
       <div id="nav-top">
         <NavHeader />
@@ -13,7 +16,9 @@ const Layout = ({ children }: { children: JSX.Element[] }) => (
       </div>
       <NavFooter />
     </nav>
-    <main id="main">{children}</main>
+    <main id="main" tabIndex={-1}>
+      {children}
+    </main>
   </div>
 );
 
